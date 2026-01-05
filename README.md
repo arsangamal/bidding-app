@@ -86,5 +86,7 @@ WebSocket disconnections during pod restarts are expected and handled by the fro
 
 Database creation and migration execution are part of the bootstrap process
 
+pgadmin credentials are `admin@local.dev` and `SuperSecret`
+
 ---
 Built by Arsan Gamal
