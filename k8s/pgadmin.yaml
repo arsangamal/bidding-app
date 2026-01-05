@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pgadmin
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: pgadmin }
+  template:
+    metadata:
+      labels: { app: pgadmin }
+    spec:
+      containers:
+        - name: pgadmin
+          image: dpage/pgadmin4:7
+          env:
+            - name: PGADMIN_DEFAULT_EMAIL
+              value: "admin@local.dev"
+            - name: PGADMIN_DEFAULT_PASSWORD
+              value: "SuperSecret"
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pgadmin-service
+  namespace: default
+spec:
+  type: NodePort
+  selector: { app: pgadmin }
+  ports:
+    - port: 5050
+      targetPort: 80
+      nodePort: 30500

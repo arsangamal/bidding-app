@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg
+*.egg-info/
+build/
+dist/
+env/
+venv/
+ENV/
+venv.bak/
+env.bak/
+
+# Django
+*.log
+*.pot
+*.sqlite3
+db.sqlite3
+media/
+static/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store

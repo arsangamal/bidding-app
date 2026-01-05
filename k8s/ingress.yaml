@@ -1,0 +1,38 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bidding-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/websocket-services: "bidding-django"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: bidding.local
+      http:
+        paths:
+          # Route all API endpoints to Django
+          - path: /api/
+            pathType: Prefix
+            backend:
+              service:
+                name: bidding-django
+                port:
+                  number: 8000
+
+          # Route WebSocket to Django
+          - path: /ws/bids/
+            pathType: Prefix
+            backend:
+              service:
+                name: bidding-django
+                port:
+                  number: 8000
+
+          # Everything else goes to Next.js
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: bidding-next
+                port:
+                  number: 80
