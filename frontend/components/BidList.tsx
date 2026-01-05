@@ -1,6 +1,8 @@
 'use client';
 
 import { Bid } from '@/app/page';
+import { Card, CardContent, CardFooter } from './ui/card';
+import { Badge } from './ui/badge';
 
 interface BidListProps {
     bids: Bid[];
@@ -12,13 +14,25 @@ export default function BidList({ bids }: BidListProps) {
     );
 
     return (
-        <ul style={{ listStyle: 'none', padding: 0 }}>
+        <div style={{ padding: 0 }}>
             {sortedBids.map((bid) => (
-                <li key={bid.id} style={{ marginBottom: '0.5rem' }}>
-                    <strong>{bid.bidder_name}</strong>: ${parseFloat(bid.amount.toString()).toFixed(2)} (
-                    {new Date(bid.created_at).toLocaleTimeString()})
-                </li>
+
+                <Card key={bid.id} style={{ marginBottom: '0.5rem' }}>
+                    <CardContent className='flex'>
+                        <div>
+                            <strong>{bid.bidder_name}</strong>
+                        </div>
+                        <div>
+                            <Badge style={{ marginLeft: '0.5rem', marginRight: '0.5rem' }} >
+                                ${parseFloat(bid.amount.toString()).toFixed(2)}
+                            </Badge>
+                        </div>
+                    </CardContent>
+                    <CardFooter>
+                        {new Date(bid.created_at).toLocaleTimeString()}
+                    </CardFooter>
+                </Card>
             ))}
-        </ul>
+        </div>
     );
 }

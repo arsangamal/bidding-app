@@ -1,3 +1,15 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bidding-pgadmin-pvc
+  namespace: default
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -11,6 +23,10 @@ spec:
     metadata:
       labels: { app: pgadmin }
     spec:
+      volumes:
+        - name: pgadmin-storage
+          persistentVolumeClaim:
+            claimName: bidding-pgadmin-pvc   # Persist PgAdmin data
       containers:
         - name: pgadmin
           image: dpage/pgadmin4:7
@@ -21,6 +37,9 @@ spec:
               value: "SuperSecret"
           ports:
             - containerPort: 80
+          volumeMounts:
+            - mountPath: /var/lib/pgadmin
+              name: pgadmin-storage   # Mount the persistent volume
 ---
 apiVersion: v1
 kind: Service

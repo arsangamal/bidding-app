@@ -1,14 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Bid } from '@/app/page';
+import { Input } from './ui/input';
+import { Button } from './ui/button';
 
 interface BidFormProps {
-    setBids: React.Dispatch<React.SetStateAction<Bid[]>>;
     highestBid: number;
 }
 
-export default function BidForm({ setBids, highestBid }: BidFormProps) {
+export default function BidForm({ highestBid }: BidFormProps) {
     const [bidder, setBidder] = useState('');
     const [amount, setAmount] = useState('');
 
@@ -36,14 +36,14 @@ export default function BidForm({ setBids, highestBid }: BidFormProps) {
 
     return (
         <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '0.5rem' }}>
-            <input
+            <Input
                 type="text"
                 placeholder="Your Name"
                 value={bidder}
                 onChange={(e) => setBidder(e.target.value)}
                 required
             />
-            <input
+            <Input
                 type="number"
                 placeholder="Bid Amount"
                 value={amount}
@@ -52,7 +52,7 @@ export default function BidForm({ setBids, highestBid }: BidFormProps) {
                 step="0.01"
                 min={highestBid + 0.01} // ensure bid is higher than current
             />
-            <button type="submit">Place Bid</button>
+            <Button type="submit">Place Bid</Button>
         </form>
     );
 }

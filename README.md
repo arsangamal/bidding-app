@@ -1,7 +1,10 @@
 # Bidding App
-
 A scalable real-time bidding system for a single pre-configured product.  
 Designed to run locally on Kubernetes using Minikube and containerized services.
+
+## screenshot
+![Bidding demo](./art/screenshot.png)
+
 
 ## Architecture Overview
 
@@ -84,5 +87,4 @@ WebSocket disconnections during pod restarts are expected and handled by the fro
 Database creation and migration execution are part of the bootstrap process
 
 ---
-
 Built by Arsan Gamal
